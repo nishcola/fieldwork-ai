@@ -1,0 +1,7 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { regions, regionMissions, missionUrl } from '../../../data/game';
+export function getStaticPaths(){return regions.filter(r=>r.id!=='check-evidence').map(region=>({params:{module:region.id},props:{region}}));}
+const {region}=Astro.props;
+---
+<Base title={region.title}><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/explore/">Explore</a><span>/</span><span>{region.title}</span></nav><div class="module-overview"><header class="module-intro-row"><div><p class="eyebrow">Region</p><h1>{region.title}</h1><p>{region.description}</p></div></header><h2>Choose a mission.</h2><p>Each mission has an experiment, three cases, and an optional bonus star. Play them in any order.</p><ul class="lesson-list">{regionMissions(region.id).map(m=><li><a href={missionUrl(m)}><div>{m.title}<p class="small muted" style="margin:7px 0 0">{m.objective}</p></div><span>Play →</span></a></li>)}</ul><div class="module-assessment-invitation"><h2>Try the region trial.</h2><p>Solve four of five rounds and finish the three missions to earn your badge.</p><a class="button" href={`/trials/${region.id}/`}>Enter trial</a></div></div></Base>

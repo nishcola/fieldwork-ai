@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import GameMission from '../../components/GameMission';
+import { missions } from '../../data/game';
+export function getStaticPaths(){return missions.filter(m=>!m.legacyId).map(m=>({params:{slug:m.slug},props:{mission:m}}));}
+const {mission}=Astro.props;
+---
+<Base title={mission.title}><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/explore/">Explore</a><span>/</span><span>{mission.title}</span></nav><GameMission mission={mission} client:load /></Base>

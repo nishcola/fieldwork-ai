@@ -1,0 +1,13 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { lessons } from '../../../data/course';
+import GameMission from '../../../components/GameMission';
+import { missions } from '../../../data/game';
+export function getStaticPaths() { return lessons.map(lesson => ({ params: { module: lesson.moduleId, lesson: lesson.slug }, props: { lesson } })); }
+const { lesson } = Astro.props;
+const mission = missions.find(item => item.id === lesson.id)!;
+---
+<Base title={mission.title} description={lesson.objective}>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/explore/">Explore</a><span>/</span><span>{mission.title}</span></nav>
+  <GameMission mission={mission} client:load />
+</Base>

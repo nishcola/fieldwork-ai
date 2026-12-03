@@ -1,0 +1,275 @@
+[
+  {
+    "id": "understand-ai/rules-and-patterns",
+    "moduleId": "understand-ai",
+    "slug": "rules-and-patterns",
+    "title": "Is every smart tool AI?",
+    "minutes": 5,
+    "objective": "tell the difference between a written rule and a pattern learned from examples.",
+    "sources": [
+      "ml-intro",
+      "ml-supervised"
+    ],
+    "question": "A calculator and a photo classifier both give answers. Do they reach them in the same way?",
+    "paragraphs": [
+      "Some software follows rules written by a programmer. A calculator, for example, applies set operations to the numbers you enter. Machine learning takes a different approach: a model finds patterns in examples and uses them to make predictions. A photo classifier might learn from pictures labeled “cat” or “dog”.",
+      "AI covers a broad range of techniques. Machine learning is one of them, and generative AI creates content such as text or images. An app can combine these techniques with ordinary rules and search. To understand how it works, look at what it does with its inputs, rather than how smart its interface looks."
+    ],
+    "example": "A reminder app might follow the rule “If the due date is tomorrow, show a reminder.” A spam filter might learn from emails labeled spam or not spam. These descriptions explain two different ways software can make a decision.",
+    "activity": "Classify three explicitly described systems. A timer that sounds at zero follows a written rule. A model fitted to labeled email examples uses learned patterns. A tool that drafts new practice questions generates content. Use radio controls with clear labels, not drag-only sorting. Checkpoint: correctly classify all three, with feedback and retries.",
+    "reflection": "What would you need to know before deciding how a real app works?",
+    "check": {
+      "question": "Which description is evidence of machine learning?",
+      "options": [
+        "It has a polished interface",
+        "It was fitted to labeled examples",
+        "It runs on a phone"
+      ],
+      "correct": 1,
+      "explanation": "Training on examples describes the mechanism. Appearance and device do not."
+    }
+  },
+  {
+    "id": "understand-ai/learning-from-data",
+    "moduleId": "understand-ai",
+    "slug": "learning-from-data",
+    "title": "Teach a tiny classifier.",
+    "minutes": 8,
+    "objective": "describe features, labels, inference, and the limits of a toy classifier.",
+    "sources": [
+      "ml-supervised",
+      "ml-test"
+    ],
+    "question": "What changes when the examples change?",
+    "paragraphs": [
+      "A feature is an input a model uses, such as a measurement. A label is the answer attached to a training example. For a photo classifier, the features come from the image and the label might be “cat”. Training connects examples with their labels. Using a model to predict a new answer is called inference.",
+      "In this lab, each example has two made-up numerical features and a label: A or B. The classifier finds the three examples closest to your test point and lets their labels vote. It stores examples instead of training a neural network. This simple method is called three-nearest-neighbor classification. A vote tells you what those neighbors say; it does not tell you how likely the answer is to be correct in the real world.",
+      "To test whether a model handles new situations, evaluate it on separate examples that reflect how you plan to use it. One correct prediction is not enough to show that it works reliably."
+    ],
+    "example": "",
+    "activity": "Choose a balanced or skewed synthetic dataset. Adjust the test point with two labeled sliders. Run a three-nearest-neighbor prediction, then compare it with the other dataset at the same position. Show each neighbor's class, the predicted class, and the vote count. Describe the vote as agreement among three neighbors, not a calibrated probability. Provide the plotted coordinates and prediction as accessible text.",
+    "reflection": "Would a correct prediction on one point prove that the classifier works everywhere?",
+    "check": {
+      "question": "What gives a better first test of generalization?",
+      "options": [
+        "Test only the fitting examples",
+        "Test separate examples resembling intended use",
+        "Make the chart more colorful"
+      ],
+      "correct": 1,
+      "explanation": "Separate examples test how the model handles new inputs. This tiny lab cannot establish real-world reliability."
+    }
+  },
+  {
+    "id": "understand-ai/generation-and-uncertainty",
+    "moduleId": "understand-ai",
+    "slug": "generation-and-uncertainty",
+    "title": "Fluent does not mean factual.",
+    "minutes": 6,
+    "objective": "explain tokens and why plausible output still needs verification.",
+    "sources": [
+      "llm-intro",
+      "mla-citation"
+    ],
+    "question": "Why can a convincing paragraph still be wrong?",
+    "paragraphs": [
+      "A language model breaks text into tokens: words, parts of words, or punctuation. It generates a response using patterns learned during training and the context in your request. It can produce a convincing sentence without checking whether the claim is true.",
+      "Some AI tools can search for information, but you still need to open their sources and check the claims. A precise number or a neatly formatted citation can be wrong. In this experiment, you’ll compare a response with the evidence it was given."
+    ],
+    "example": "",
+    "activity": "Inspect an authored response about a fictional school garden. The supplied record says 24 students surveyed, 15 supported a garden, and no budget was collected. The example AI response claims 90 percent support and a guaranteed $400 saving. Select the two unsupported claims and compare 15 of 24 with the claimed percentage. This sample is explicitly authored and is not presented as a recorded live-model response. Checkpoint: identify both unsupported claims.",
+    "reflection": "What evidence would be needed to support the savings claim?",
+    "check": {
+      "question": "An AI answer includes a journal title and DOI. What next?",
+      "options": [
+        "Trust the detailed citation",
+        "Open the original and check that it supports the claim",
+        "Ask for a more confident tone"
+      ],
+      "correct": 1,
+      "explanation": "A citation can be incorrect or irrelevant even when it looks complete."
+    }
+  },
+  {
+    "id": "work-with-ai/choose-the-tool",
+    "moduleId": "work-with-ai",
+    "slug": "choose-the-tool",
+    "title": "Start with the job.",
+    "minutes": 5,
+    "objective": "choose a suitable workflow rather than defaulting to a chatbot.",
+    "sources": [
+      "ml-intro",
+      "unesco-education"
+    ],
+    "question": "Which part of this assignment needs help?",
+    "paragraphs": [
+      "Before opening an AI tool, decide what you need to do. For a class average, use a calculator or spreadsheet. For a historical claim, look for an original publication or a reliable library source. For practice, an AI assistant might suggest questions or explain a step you find confusing.",
+      "Choose a tool whose output you can check. Follow your teacher’s rules and consider what information you would be sharing. You can combine tools, such as using a spreadsheet for calculations and an assistant to suggest questions about the result."
+    ],
+    "example": "",
+    "activity": "Match three tasks to a first step. \"Calculate a class average\" pairs with a calculator or spreadsheet using the supplied numbers. \"Confirm a quoted historical claim\" pairs with opening and reading the original source. \"Find a new way to practice vocabulary, where permitted\" pairs with asking an assistant for practice followed by checking its answers. Checkpoint: correctly match all three. Explain that workflows can combine tools.",
+    "reflection": "Which part of an assignment should remain yours even if a tool helps?",
+    "check": {
+      "question": "What is the strongest starting point for an evidence-based claim?",
+      "options": [
+        "A generated paragraph without references",
+        "An original source you can inspect",
+        "The fastest tool"
+      ],
+      "correct": 1,
+      "explanation": "Inspect the evidence and the exact claim. Speed and polished wording do not establish support."
+    }
+  },
+  {
+    "id": "work-with-ai/build-a-prompt",
+    "moduleId": "work-with-ai",
+    "slug": "build-a-prompt",
+    "title": "Give the model something to work with.",
+    "minutes": 8,
+    "objective": "write a prompt with a clear task, useful context, limits, and a response format.",
+    "sources": [
+      "llm-intro",
+      "unesco-education"
+    ],
+    "question": "What does the model need to know, and what should it leave to you?",
+    "paragraphs": [
+      "A useful prompt explains the task and gives the model enough context to attempt it. Say what you’re working on, include the information it needs, and describe the response you want. For example, ask for three questions about an outline instead of a finished essay.",
+      "Add limits that help you learn: “Give me one hint” or “Use only the evidence below.” Read the response, notice what it missed, and revise your prompt. Clear instructions can make an answer more useful, but they cannot guarantee that it is accurate."
+    ],
+    "example": "",
+    "activity": "A prompt builder contains labeled fields for task, context, draft outline, constraints, and response format. The default draft is supplied in full. Start with a school garden example and let students edit all fields. Build a plain-text prompt they can copy. Require a meaningful nonempty value in each field and an explicit \"Build my prompt\" action. Do not pretend to score open-ended prompt quality with keyword counts. Show two authored response examples, one vague and one grounded in the supplied facts, with an explanation of the difference. Checkpoint: compose a prompt and examine the comparison.",
+    "reflection": "Which part of your prompt makes the result easier to check?",
+    "check": {
+      "question": "Which request best preserves your own attempt?",
+      "options": [
+        "Write my final submission",
+        "Give one hint about my next step without solving the problem",
+        "Make up supporting facts"
+      ],
+      "correct": 1,
+      "explanation": "A bounded hint keeps the reasoning task with you. Permitted use still depends on class policy."
+    }
+  },
+  {
+    "id": "work-with-ai/check-and-improve",
+    "moduleId": "work-with-ai",
+    "slug": "check-and-improve",
+    "title": "Build a workflow you can explain.",
+    "minutes": 6,
+    "objective": "combine independent work, bounded AI assistance, checking, revision, and disclosure.",
+    "sources": [
+      "mla-citation",
+      "mla-disclosure",
+      "unesco-education"
+    ],
+    "question": "How will you know the help actually helped?",
+    "paragraphs": [
+      "Start with your own goal and an attempt at the work. If your teacher allows AI help, ask for something specific. Then compare the answer with your notes, calculations, or original sources. Fix errors and make sure you can explain the reasoning yourself.",
+      "Keep a record of useful prompts, the claims you checked, and the changes you made. Follow the assignment’s rules for acknowledging AI help. Asking the same model to confirm its answer is not an independent check; find evidence outside that answer."
+    ],
+    "example": "",
+    "activity": "Arrange five steps using accessible move-up and move-down controls: check the assignment policy and make an initial attempt; request bounded help; verify claims against evidence; revise and explain the work; disclose the assistance as required. Allow the first policy and initial-attempt actions as a single step. Checkpoint: correct the sequence, then inspect why each step matters.",
+    "reflection": "What would you keep in your notes to explain your decisions later?",
+    "check": {
+      "question": "After verifying a proposed source, what should you cite as evidence?",
+      "options": [
+        "A source you read that supports the claim",
+        "The title alone",
+        "A link you never opened"
+      ],
+      "correct": 0,
+      "explanation": "Finding a source and verifying its relevance are separate tasks. Disclose substantive AI help as required too."
+    }
+  },
+  {
+    "id": "use-ai-responsibly/bias-and-representation",
+    "moduleId": "use-ai-responsibly",
+    "slug": "bias-and-representation",
+    "title": "Look for what the dataset leaves out.",
+    "minutes": 7,
+    "objective": "compare results across groups and spot problems an overall score can hide.",
+    "sources": [
+      "ml-supervised",
+      "unesco-education"
+    ],
+    "question": "Can a system work well overall and still fail some people?",
+    "paragraphs": [
+      "A model’s results depend on its examples, labels, goals, and the way it is used. If the data misses people or conditions that matter, the model may work less well for them. One overall score can hide those differences.",
+      "In this experiment, you’ll compare results for two groups. A difference is a reason to investigate the errors and talk with the people affected. More data might help, but only if it addresses the problem. Deciding whether a tool is fair also means considering its purpose and the consequences of mistakes."
+    ],
+    "example": "",
+    "activity": "Inspect a fictional speech-transcription pilot with two equally sized test groups. Group A has 18 correct results out of 20; group B has 10 out of 20. Show group results and the combined 28 out of 40. Choose a next action from \"Deploy because the overall score looks acceptable\", \"Investigate errors, review data and use context, and test improvements with affected users\", or \"Rename the groups and deploy\". Checkpoint: inspect both groups and select investigation. This is synthetic instructional data, not a benchmark of any real service.",
+    "reflection": "Who should help decide whether this system is ready?",
+    "check": {
+      "question": "What can one overall model score hide?",
+      "options": [
+        "Different performance across relevant groups",
+        "The disappearance of all errors",
+        "The effect of font size on fairness"
+      ],
+      "correct": 0,
+      "explanation": "Group-level evaluation can reveal differences. A disparity is a starting point for investigation, not a complete fairness judgment."
+    }
+  },
+  {
+    "id": "use-ai-responsibly/privacy-and-verification",
+    "moduleId": "use-ai-responsibly",
+    "slug": "privacy-and-verification",
+    "title": "Pause before you paste or share.",
+    "minutes": 6,
+    "objective": "distinguish information appropriate for an exercise from personal data, and trace evidence before sharing a claim.",
+    "sources": [
+      "unesco-education",
+      "mla-citation"
+    ],
+    "question": "What leaves your control when you send an input?",
+    "paragraphs": [
+      "When you submit something to an AI service, that service receives it. For practice, use made-up examples when they will do the job. Leave out names, grades, passwords, private messages, and other people’s work unless you have permission to share them. Removing a name may still leave details that identify someone.",
+      "The same care applies to what you share with other people. Text, photos, and recordings can be altered or generated. Before passing along an important claim, find the original source and look for reliable evidence that supports it."
+    ],
+    "example": "",
+    "activity": "Choose an appropriate input for a practice summarization task. A private class list with grades is unsuitable. A friend's private message is unsuitable. A short invented paragraph with no personal information is suitable for this exercise. Then choose the next step for an unverified viral screenshot: locate the original publication and check reliable corroborating sources. Checkpoint: select the practice paragraph and the verification step.",
+    "reflection": "Could a supposedly anonymous example still identify someone through context?",
+    "check": {
+      "question": "Why might removing a name be insufficient for privacy?",
+      "options": [
+        "Other details can still identify the person",
+        "Any edit guarantees anonymity",
+        "AI tools cannot receive text"
+      ],
+      "correct": 0,
+      "explanation": "Privacy depends on information and context, not just whether a name appears."
+    }
+  },
+  {
+    "id": "use-ai-responsibly/integrity-and-disclosure",
+    "moduleId": "use-ai-responsibly",
+    "slug": "integrity-and-disclosure",
+    "title": "Keep your authorship visible.",
+    "minutes": 6,
+    "objective": "apply an explicit assignment policy and describe assistance accurately.",
+    "sources": [
+      "mla-citation",
+      "mla-disclosure",
+      "unesco-education"
+    ],
+    "question": "Could you explain what was yours and how a tool helped?",
+    "paragraphs": [
+      "Your teacher’s assignment rules decide which kinds of help are allowed. A citation does not make a prohibited use acceptable. If the rules are unclear, ask before using the tool.",
+      "When AI help is allowed, explain how you used it and what you did yourself. Depending on the assignment, that might include the tool, model, date, prompt, and your revisions. Cite sources you actually checked, and respect any permissions attached to material you use."
+    ],
+    "example": "",
+    "activity": "Use this explicit fictional policy: \"AI may suggest practice questions or critique an outline. It may not write paragraphs for submission. Disclose substantive assistance.\" Evaluate three choices. Permitted under this policy: request feedback on your outline, make your own revisions, and disclose that assistance. Not permitted: submit generated paragraphs after changing a few words. Needs clarification: use AI for a translation task that the policy does not address. Checkpoint: correctly evaluate all three.",
+    "reflection": "What would a specific, honest disclosure say about your process?",
+    "check": {
+      "question": "Does citing a tool override the assignment policy?",
+      "options": [
+        "Yes, if the model name is included",
+        "No",
+        "Yes, if the output is short"
+      ],
+      "correct": 1,
+      "explanation": "Permission and attribution answer different questions. A citation does not override restrictions."
+    }
+  }
+]

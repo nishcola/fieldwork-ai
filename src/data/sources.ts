@@ -1,0 +1,9 @@
+export const sources = [
+  { id: 'ml-intro', title: 'What is machine learning?', publisher: 'Google for Developers', url: 'https://developers.google.com/machine-learning/intro-to-ml/what-is-ml', note: 'AI, models, and learning from examples.' },
+  { id: 'ml-supervised', title: 'Supervised learning', publisher: 'Google for Developers', url: 'https://developers.google.com/machine-learning/intro-to-ml/supervised', note: 'Features, labels, predictions, and dataset diversity.' },
+  { id: 'ml-test', title: 'Dividing the original dataset', publisher: 'Google Machine Learning Crash Course', url: 'https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets', note: 'Training and evaluating with separate examples.' },
+  { id: 'llm-intro', title: 'Introduction to large language models', publisher: 'Google Machine Learning Crash Course', url: 'https://developers.google.com/machine-learning/crash-course/llm', note: 'Tokens, context, language generation, and limitations.' },
+  { id: 'unesco-education', title: 'Guidance for generative AI in education and research', publisher: 'UNESCO, Fengchun Miao and Wayne Holmes, 2023', url: 'https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research', note: 'Human agency, privacy, and responsible educational use.' },
+  { id: 'mla-citation', title: 'How do I cite generative AI in MLA style? Updated and revised', publisher: 'MLA Style Center', url: 'https://style.mla.org/citing-generative-ai-updated-revised/', note: 'Recording AI-generated material and checking cited sources.' },
+  { id: 'mla-disclosure', title: 'Beyond citation: describing AI use in your work', publisher: 'Modern Language Association', url: 'https://style.mla.org/describing-ai-use/', note: 'Acknowledging substantive assistance and explaining human contributions.' },
+];

@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import '../styles/game.css';
+import Icon from '../components/Icon';
+import { ClientRouter, fade } from 'astro:transitions';
+interface Props { title: string; description?: string; wide?: boolean }
+const { title, description = 'Explore how AI works, put it to the test, and learn to use it thoughtfully. A hands-on field guide for high school students.', wide = false } = Astro.props;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en" transition:animate={fade({ duration: '180ms' })}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f3f5f2" />
+    <script is:inline>
+      (() => {
+        let saved;
+        try { saved = localStorage.getItem('fieldwork-ai.theme'); } catch {}
+        document.documentElement.classList.add('js');
+        const theme = saved === 'dark' || saved === 'light' ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#14231f' : '#f3f5f2');
+      })();
+    </script>
+    <meta property="og:title" content={`${title} | Fieldwork AI`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title} | Fieldwork AI</title>
+    <ClientRouter fallback="animate" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" transition:name="site-header" transition:animate="none">
+      <a class="wordmark" href="/" aria-label="Fieldwork AI home">Fieldwork <span>AI</span></a>
+      <nav id="main-navigation" aria-label="Main navigation"><a href="/explore/" aria-current={['/explore', '/learn', '/missions', '/trials', '/expedition'].some(route => path.startsWith(route)) ? 'page' : undefined}>Explore</a><a href="/notebook/" aria-current={path.startsWith('/notebook') ? 'page' : undefined}>Field Notebook</a><a href="/resources/" aria-current={path.startsWith('/resources') ? 'page' : undefined}>Resources</a><a href="/references/" aria-current={path.startsWith('/references') ? 'page' : undefined}>Reference Page</a></nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="menu-open-icon"><Icon name="menu"/></span><span class="menu-close-icon"><Icon name="close"/></span><span>Menu</span></button>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false"><span class="theme-sun"><Icon name="sun" /></span><span class="theme-moon"><Icon name="moon" /></span><span class="sr-only">Dark mode</span></button>
+    </header>
+    <main id="main" class:list={[wide ? 'full-width' : 'page-container']}><slot /></main>
+    <footer class="site-footer"><div><a class="wordmark" href="/">Fieldwork AI</a><p>A little curiosity goes a long way.</p></div><nav aria-label="Footer"><a href="/explore/">Explore</a><a href="/notebook/">Field Notebook</a><a href="/resources/">Resources</a><a href="/references/">Reference Page</a></nav></footer>
+    <script>
+      import { setupMotion } from '../scripts/motion';
+      function syncToggle() { document.querySelector('.theme-toggle')?.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark')); }
+      function setTheme(theme: string) {
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#14231f' : '#f3f5f2');
+        syncToggle();
+      }
+      syncToggle();
+      document.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+        const menu = event.target.closest<HTMLButtonElement>('.menu-toggle');
+        if (menu) {
+          const open = menu.getAttribute('aria-expanded') !== 'true';
+          menu.setAttribute('aria-expanded', String(open));
+          document.querySelector('.site-header')?.toggleAttribute('data-menu-open', open);
+          return;
+        }
+        if (!event.target.closest('.theme-toggle')) return;
+        const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        setTheme(theme);
+        try { localStorage.setItem('fieldwork-ai.theme', theme); } catch { /* Theme still works for this page. */ }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        const menu = document.querySelector<HTMLButtonElement>('.menu-toggle[aria-expanded="true"]');
+        if (!menu) return;
+        menu.setAttribute('aria-expanded', 'false');
+        document.querySelector('.site-header')?.removeAttribute('data-menu-open');
+        menu.focus();
+      });
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+        try { if (localStorage.getItem('fieldwork-ai.theme')) return; } catch {}
+        setTheme(event.matches ? 'dark' : 'light');
+      });
+      window.addEventListener('storage', event => {
+        if (event.key === 'fieldwork-ai.theme') setTheme(event.newValue === 'dark' || event.newValue === 'light' ? event.newValue : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      });
+      document.addEventListener('astro:before-swap', event => {
+        // A second navigation can cancel the optional fade while the page swap still succeeds.
+        void event.viewTransition.ready.catch(() => {});
+        const theme = document.documentElement.dataset.theme || 'light';
+        event.newDocument.documentElement.classList.add('js');
+        event.newDocument.documentElement.dataset.theme = theme;
+        event.newDocument.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#14231f' : '#f3f5f2');
+      });
+      function setupPage() {
+        syncToggle();
+        setupMotion();
+      }
+      document.addEventListener('astro:page-load', setupPage);
+    </script>
+  </body>
+</html>

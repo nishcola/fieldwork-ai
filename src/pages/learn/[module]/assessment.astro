@@ -1,0 +1,8 @@
+---
+import Base from '../../../layouts/Base.astro';
+import GameTrial from '../../../components/GameTrial';
+import { regions } from '../../../data/game';
+export function getStaticPaths(){return regions.filter(r=>r.id!=='check-evidence').map(region=>({params:{module:region.id},props:{region}}));}
+const {region}=Astro.props;
+---
+<Base title={`${region.title} trial`}><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/explore/">Explore</a><span>/</span><span>{region.title} trial</span></nav><GameTrial region={region} client:load /></Base>

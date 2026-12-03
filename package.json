@@ -1,0 +1,37 @@
+{
+  "name": "fieldwork-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro check && astro build && vite build --config vite.server.config.ts",
+    "preview": "node scripts/preview.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "start": "node dist-server/start.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.1",
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "@fontsource-variable/source-sans-3": "5.3.1",
+    "astro": "7.4.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.0",
+    "@netlify/functions": "6.0.3",
+    "@playwright/test": "1.64.1",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "6.0.3",
+    "vitest": "5.0.5",
+    "vite": "8.3.5"
+  },
+  "overrides": {
+    "undici": "^7.30.1"
+  }
+}
