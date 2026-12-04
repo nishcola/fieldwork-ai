@@ -8,6 +8,7 @@ import { recordGoal } from '../lib/progress';
 import { updateProgress, useProgress } from '../lib/useProgress';
 import Activity from './Activities';
 import Reflection from './Reflection';
+import LessonVisual from './LessonVisual';
 import { StorageNotice } from './ProgressUI';
 
 function CasePuzzle({ cases, onComplete, label }: {cases: Case[];onComplete:()=>void;label:string}) {
@@ -46,6 +47,7 @@ export default function GameMission({mission}:{mission:Mission}){
       <header><p className="eyebrow">Read first · About {readingMinutes} min</p><h2 id="mission-lesson-title">{reading.title}</h2></header>
       <p className="lesson-opening">{reading.intro}</p>
       {reading.sections.map(section=><section key={section.title}><h3>{section.title}</h3>{section.paragraphs.map(paragraph=><p key={paragraph}>{paragraph}</p>)}</section>)}
+      <LessonVisual key={mission.slug} slug={mission.slug}/>
       <aside className="lesson-example" aria-labelledby="lesson-example-title"><p className="eyebrow">An example</p><h3 id="lesson-example-title">{reading.example.title}</h3><p>{reading.example.text}</p></aside>
       <p className="lesson-takeaway"><strong>Keep in mind:</strong> {reading.takeaway}</p>
       <div className="lesson-footer"><a className="text-link" href="#experiment">Ready? Try the experiment <span aria-hidden="true">↓</span></a><details className="lesson-sources"><summary>Sources for this lesson</summary><ul>{readingSources.map(source=><li key={source.id}><a href={source.url}>{source.title}</a><span> · {source.publisher}</span></li>)}</ul></details></div>

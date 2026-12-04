@@ -142,3 +142,7 @@
 .prompt-build-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:12px}
 .prompt-build-error{margin:16px 0 0;line-height:1.6}
 @media(max-width:760px){.prompt-build-actions{align-items:start;flex-direction:column;gap:12px}.prompt-build-actions .button{width:100%}}
+
+/* Keep lesson experiment choices inside the panel at narrow widths. */
+.game-mission .segmented{max-width:100%;flex-wrap:wrap}
+.game-mission .segmented button{flex:1;overflow-wrap:anywhere}
